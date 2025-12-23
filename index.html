@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatomy of the Forearm 2: Comprehensive Muscle Study Quiz</title>
+    <style>
+        /* Same CSS framework as previous quiz */
+        :root {
+            --primary: #2c5282;
+            --secondary: #3182ce;
+            --accent: #63b3ed;
+            --light: #ebf8ff;
+            --dark: #1a365d;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --superficial-color: #9f7aea;
+            --deep-color: #e53e3e;
+            --nerve-color: #48bb78;
+            --action-color: #d69e2e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(rgba(44, 82, 130, 0.85), rgba(44, 82, 130, 0.9)), 
+                        url('https://images.unsplash.com/photo-1551601651-2a8555f1a136?q=80&w=1932&auto=format&fit=crop') center/cover fixed;
+            color: #2d3748;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary), var(--deep-color));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .muscle-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.2;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .difficulty-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--deep-color), var(--superficial-color));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .quiz-info {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-item {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .info-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .info-label {
+            font-size: 0.9rem;
+            color: #4a5568;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .quiz-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .questions-section {
+            flex: 2;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section.visible {
+            display: block;
+        }
+        
+        .question {
+            margin-bottom: 35px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-left: 5px;
+        }
+        
+        .question-number::before {
+            content: "Q";
+            background: linear-gradient(135deg, var(--primary), var(--deep-color));
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .question-text {
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            background: linear-gradient(to right, var(--light), #f7fafc);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .superficial-note {
+            background: linear-gradient(to right, #faf5ff, #e9d8fd);
+            border-left: 5px solid var(--superficial-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .deep-note {
+            background: linear-gradient(to right, #fff5f5, #fed7d7);
+            border-left: 5px solid var(--deep-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .nerve-note {
+            background: linear-gradient(to right, #f0fff4, #c6f6d5);
+            border-left: 5px solid var(--nerve-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .action-note {
+            background: linear-gradient(to right, #fffaf0, #feebc8);
+            border-left: 5px solid var(--action-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .clinical-note {
+            background: linear-gradient(to right, #e6f7ff, #b3e0ff);
+            border-left: 5px solid var(--secondary);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-style: italic;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            padding: 18px 25px;
+            border: 2px solid #cbd5e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.08rem;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option::before {
+            content: attr(data-letter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            background: #edf2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--dark);
+            border-right: 2px solid #cbd5e0;
+        }
+        
+        .option-content {
+            margin-left: 45px;
+        }
+        
+        .option:hover {
+            background-color: #f7fafc;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option.selected {
+            background-color: #e6fffa;
+            border-color: var(--secondary);
+            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.15);
+        }
+        
+        .option.correct {
+            background-color: #f0fff4;
+            border-color: var(--success);
+            box-shadow: 0 4px 12px rgba(56, 161, 105, 0.15);
+        }
+        
+        .option.incorrect {
+            background-color: #fff5f5;
+            border-color: var(--danger);
+            box-shadow: 0 4px 12px rgba(229, 62, 62, 0.15);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+        
+        button {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.15rem;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        button:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--deep-color), var(--primary));
+            color: white;
+            flex: 2;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #ffffff, #f7fafc);
+            color: var(--dark);
+            flex: 1;
+            border: 2px solid #cbd5e0;
+        }
+        
+        .reset-btn:hover {
+            background: white;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .results-section {
+            margin-top: 50px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .score-display {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--deep-color));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .score-display::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: float 20s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-20px, -20px) rotate(360deg); }
+        }
+        
+        .score-value {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            gap: 25px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            flex: 1;
+            transition: transform 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .passed .stat-value {
+            color: var(--success);
+            background: linear-gradient(135deg, var(--success), #48bb78);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .failed .stat-value {
+            color: var(--danger);
+            background: linear-gradient(135deg, var(--danger), #fc8181);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .attempted .stat-value {
+            color: var(--secondary);
+            background: linear-gradient(135deg, var(--secondary), #4299e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .answer-bank {
+            margin-top: 50px;
+        }
+        
+        .answer-item {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s;
+        }
+        
+        .answer-item:hover {
+            transform: translateY(-2px);
+        }
+        
+        .answer-correct {
+            color: var(--success);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #f0fff4;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .answer-incorrect {
+            color: var(--danger);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #fff5f5;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .support-section {
+            text-align: center;
+            margin-top: 50px;
+            padding: 35px;
+            background: linear-gradient(135deg, var(--primary), var(--deep-color));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .support-link {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 30px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .support-link:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .share-section {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .share-btn-small {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            min-width: 180px;
+            justify-content: center;
+        }
+        
+        .share-twitter {
+            background: linear-gradient(135deg, #1DA1F2, #0d8bd9);
+            color: white;
+        }
+        
+        .share-facebook {
+            background: linear-gradient(135deg, #4267B2, #365899);
+            color: white;
+        }
+        
+        .share-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+        }
+        
+        .share-copy {
+            background: linear-gradient(135deg, var(--deep-color), var(--primary));
+            color: white;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin: 25px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--deep-color), var(--primary));
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        @media (max-width: 1200px) {
+            .quiz-container {
+                flex-direction: column;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .share-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .share-btn-small {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .score-value {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .score-value {
+                font-size: 2.5rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+            
+            .option {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="muscle-icon">💪</div>
+            <h1>Anatomy of the Forearm 2: Comprehensive Muscle Study Quiz</h1>
+            <p class="subtitle">50 Detailed Questions on Superficial & Deep Muscles of the Anterior Forearm - Insertions, Nerve Supply, Actions & Blood Supply</p>
+            <div class="difficulty-badge">COMPREHENSIVE MUSCLE ANATOMY</div>
+        </header>
+        
+        <div class="quiz-info">
+            <div class="info-item">
+                <div class="info-value">50</div>
+                <div class="info-label">Questions</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Superficial</div>
+                <div class="info-label">Muscles</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Deep</div>
+                <div class="info-label">Muscles</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Nerve</div>
+                <div class="info-label">Supply</div>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress-bar" style="width: 0%"></div>
+        </div>
+        
+        <div class="quiz-container">
+            <div class="questions-section" id="questions-section">
+                <!-- Questions will be dynamically inserted here -->
+            </div>
+            
+            <div class="answer-section" id="answer-section">
+                <h2>Comprehensive Answer Bank</h2>
+                <p>Detailed explanations based on Vishram Singh Anatomy & Gray's Anatomy</p>
+                <div id="answer-bank">
+                    <!-- Answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="reset-btn" id="reset-btn">Reset Quiz</button>
+            <button class="submit-btn" id="submit-btn">Submit Answers</button>
+        </div>
+        
+        <div class="results-section" id="results-section">
+            <div class="score-display">
+                <h2>Your Forearm Muscle Anatomy Score</h2>
+                <div class="score-value" id="score-value">0/50</div>
+                <p>Superficial & Deep Anterior Forearm Muscles - Insertions, Nerve Supply, Actions & Blood Supply</p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-box attempted">
+                    <div class="stat-value" id="attempted-value">0</div>
+                    <div class="stat-label">Questions Attempted</div>
+                </div>
+                <div class="stat-box passed">
+                    <div class="stat-value" id="passed-value">0</div>
+                    <div class="stat-label">Questions Passed</div>
+                </div>
+                <div class="stat-box failed">
+                    <div class="stat-value" id="failed-value">0</div>
+                    <div class="stat-label">Questions Failed</div>
+                </div>
+            </div>
+            
+            <div class="share-section">
+                <h3>Share Your Forearm Muscle Anatomy Results</h3>
+                <div class="share-buttons">
+                    <button class="share-btn-small share-twitter" id="share-twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                        </svg>
+                        Twitter
+                    </button>
+                    <button class="share-btn-small share-facebook" id="share-facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                        </svg>
+                        Facebook
+                    </button>
+                    <button class="share-btn-small share-whatsapp" id="share-whatsapp">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12.017 2.047c-2.724 0-5.443 1.042-7.513 3.112-4.163 4.163-4.163 10.92 0 15.083 2.07 2.07 4.789 3.112 7.513 3.112s5.443-1.042 7.513-3.112c4.163-4.163 4.163-10.92 0-15.083-2.07-2.07-4.789-3.112-7.513-3.112zm-3.017 15.953l-1.516-1.516 3.035-3.035-3.035-3.035 1.516-1.516 3.035 3.035 3.035-3.035 1.516 1.516-3.035 3.035 3.035 3.035-1.516 1.516-3.035-3.035-3.035 3.035z"/>
+                        </svg>
+                        WhatsApp
+                    </button>
+                    <button class="share-btn-small share-copy" id="share-copy">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 1h-12c-1.1 0-2 .9-2 2v14h2v-14h12v-2zm3 4h-11c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2v-14c0-1.1-.9-2-2-2zm0 16h-11v-14h11v14z"/>
+                        </svg>
+                        Copy Results
+                    </button>
+                </div>
+            </div>
+            
+            <div class="answer-bank">
+                <h3>Detailed Explanations Based on Vishram Singh Anatomy & Gray's Anatomy</h3>
+                <div id="detailed-answers">
+                    <!-- Detailed answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="support-section">
+            <h3>Follow Code God for More Medical Quizzes</h3>
+            <a href="https://www.tiktok.com/@code.god3?_r=1&_d=ZS-91SF7FxgGKu" target="_blank" class="support-link">Follow on TikTok</a>
+        </div>
+    </div>
+
+    <script>
+        // 50 Comprehensive questions on Forearm Muscles with SPECIFIC ANSWER PATTERN
+        // Questions 1-20: Answer A, Questions 21-40: Answer B, Questions 41-50: Answer C
+        const quizData = [
+            // Questions 1-20: Superficial Muscles - Answer A
+            {
+                question: "Which muscle is the most medial in the superficial layer of the anterior forearm and inserts into the pisiform bone?",
+                options: [
+                    "Flexor carpi ulnaris - inserts into pisiform, hook of hamate, and base of 5th metacarpal",
+                    "Palmaris longus - inserts into palmar aponeurosis",
+                    "Flexor carpi radialis - inserts into base of 2nd and 3rd metacarpals",
+                    "Pronator teres - inserts into middle lateral surface of radius"
+                ],
+                correct: 0, // A
+                explanation: "Flexor carpi ulnaris is the most medial superficial muscle. It inserts into pisiform bone, then via pisohamate and pisometacarpal ligaments to hook of hamate and base of 5th metacarpal."
+            },
+            {
+                question: "The pronator teres muscle originates from which two heads?",
+                options: [
+                    "Humeral head (medial epicondyle) and ulnar head (coronoid process)",
+                    "Humeral head (lateral epicondyle) and radial head (oblique line)",
+                    "Ulnar head (olecranon) and radial head (radial tuberosity)",
+                    "Humeral head only, with no ulnar head"
+                ],
+                correct: 0, // A
+                explanation: "Pronator teres has humeral head (from medial epicondyle) and ulnar head (from coronoid process). The two heads embrace the median nerve."
+            },
+            {
+                question: "Which muscle's tendon passes through its own separate fibro-osseous tunnel at the wrist, not through the carpal tunnel?",
+                options: [
+                    "Flexor carpi radialis - has its own tunnel in flexor retinaculum",
+                    "Flexor digitorum superficialis - passes through carpal tunnel",
+                    "Flexor pollicis longus - passes through carpal tunnel",
+                    "Palmaris longus - passes superficial to flexor retinaculum"
+                ],
+                correct: 0, // A
+                explanation: "Flexor carpi radialis tendon passes through its own fibro-osseous tunnel separate from carpal tunnel, explaining isolated tenosynovitis of this tendon."
+            },
+            {
+                question: "Which muscle is absent in approximately 15% of the population and is phylogenetically regressing?",
+                options: [
+                    "Palmaris longus - absent unilaterally or bilaterally in 15%",
+                    "Flexor digitorum superficialis - always present",
+                    "Pronator teres - essential muscle, rarely absent",
+                    "Flexor carpi ulnaris - always present"
+                ],
+                correct: 0, // A
+                explanation: "Palmaris longus is absent in about 15% of people (unilateral 9%, bilateral 6%). Its absence causes minimal functional deficit, making it ideal for tendon grafts."
+            },
+            {
+                question: "The common flexor tendon at the medial epicondyle gives origin to how many muscles in the superficial layer?",
+                options: [
+                    "Five muscles: pronator teres, flexor carpi radialis, palmaris longus, flexor carpi ulnaris, and flexor digitorum superficialis",
+                    "Three muscles: pronator teres, flexor carpi radialis, and palmaris longus",
+                    "Four muscles: all except flexor digitorum superficialis",
+                    "Six muscles including flexor pollicis longus"
+                ],
+                correct: 0, // A
+                explanation: "Five superficial muscles originate from medial epicondyle via common flexor tendon: pronator teres, flexor carpi radialis, palmaris longus, flexor carpi ulnaris, and flexor digitorum superficialis."
+            },
+            {
+                question: "Which muscle is the primary wrist flexor when the hand is clenched?",
+                options: [
+                    "Flexor carpi radialis - primary wrist flexor with radial deviation",
+                    "Palmaris longus - accessory wrist flexor",
+                    "Flexor carpi ulnaris - flexes with ulnar deviation",
+                    "Flexor digitorum superficialis - finger flexor, assists wrist flexion"
+                ],
+                correct: 0, // A
+                explanation: "Flexor carpi radialis is the primary wrist flexor, especially when making a fist. It also causes radial deviation of the wrist."
+            },
+            {
+                question: "The median nerve passes between which two heads of a superficial forearm muscle?",
+                options: [
+                    "Between the humeral and ulnar heads of pronator teres",
+                    "Between the radial and ulnar heads of flexor digitorum superficialis",
+                    "Between the superficial and deep heads of supinator",
+                    "Between the two heads of flexor carpi ulnaris"
+                ],
+                correct: 0, // A
+                explanation: "Median nerve passes between the humeral (superficial) and ulnar (deep) heads of pronator teres, which can cause compression (pronator syndrome)."
+            },
+            {
+                question: "Which muscle is the only superficial forearm muscle innervated by the ulnar nerve?",
+                options: [
+                    "Flexor carpi ulnaris - receives innervation from ulnar nerve (C7, C8)",
+                    "Palmaris longus - median nerve",
+                    "Flexor carpi radialis - median nerve",
+                    "Pronator teres - median nerve"
+                ],
+                correct: 0, // A
+                explanation: "Flexor carpi ulnaris is the only superficial anterior forearm muscle innervated by ulnar nerve (C7, C8). All other superficial muscles are median nerve innervated."
+            },
+            {
+                question: "During surgical exposure of the anterior forearm, which muscle forms the medial boundary of the cubital fossa?",
+                options: [
+                    "Pronator teres - medial boundary of cubital fossa",
+                    "Brachioradialis - lateral boundary of cubital fossa",
+                    "Flexor carpi radialis - not part of cubital fossa boundary",
+                    "Biceps brachii - forms the floor of cubital fossa"
+                ],
+                correct: 0, // A
+                explanation: "Pronator teres forms the medial boundary of cubital fossa, with brachioradialis as lateral boundary. The fossa contains median nerve, brachial artery, and biceps tendon."
+            },
+            {
+                question: "Which superficial muscle has an additional origin from the oblique line of the radius?",
+                options: [
+                    "Flexor digitorum superficialis - has radial head from oblique line of radius",
+                    "Flexor carpi radialis - originates only from medial epicondyle",
+                    "Palmaris longus - no radial origin",
+                    "Flexor carpi ulnaris - has ulnar head only"
+                ],
+                correct: 0, // A
+                explanation: "Flexor digitorum superficialis has humeroulnar head (medial epicondyle and coronoid) and radial head (oblique line of radius). A tendinous arch between heads transmits median nerve."
+            },
+            {
+                question: "Which muscle tendon is most commonly used for tendon grafting procedures?",
+                options: [
+                    "Palmaris longus - ideal for grafting due to its expendability",
+                    "Flexor carpi radialis - important for wrist function",
+                    "Flexor digitorum superficialis - important for finger flexion",
+                    "Pronator teres - important for pronation"
+                ],
+                correct: 0, // A
+                explanation: "Palmaris longus tendon is commonly used for tendon grafting because it's expendable (absent in 15% without functional deficit) and has adequate length and diameter."
+            },
+            {
+                question: "The tendon of which muscle is often used as a landmark for locating the radial artery?",
+                options: [
+                    "Flexor carpi radialis - radial artery lies just lateral to this tendon at wrist",
+                    "Palmaris longus - median nerve lies just deep to this",
+                    "Brachioradialis - radial artery lies between this and flexor carpi radialis",
+                    "Flexor carpi ulnaris - ulnar artery lies lateral to this"
+                ],
+                correct: 0, // A
+                explanation: "Radial artery lies just lateral to flexor carpi radialis tendon at the wrist, making this tendon an important landmark for palpating radial pulse or arterial access."
+            },
+            {
+                question: "Which muscle's absence makes the median nerve more vulnerable during carpal tunnel release surgery?",
+                options: [
+                    "Palmaris longus - when absent, median nerve lies more superficially",
+                    "Flexor carpi radialis - protects radial artery, not median nerve",
+                    "Flexor digitorum superficialis - deep to median nerve",
+                    "Pronator teres - proximal to carpal tunnel"
+                ],
+                correct: 0, // A
+                explanation: "When palmaris longus is absent, the median nerve lies more superficially in carpal tunnel surgery, increasing risk of iatrogenic injury during release."
+            },
+            {
+                question: "Which superficial muscle assists in elbow flexion?",
+                options: [
+                    "Pronator teres - assists in elbow flexion when forearm is pronated",
+                    "Flexor carpi ulnaris - no elbow flexion action",
+                    "Palmaris longus - minimal elbow flexion action",
+                    "Flexor carpi radialis - no significant elbow flexion"
+                ],
+                correct: 0, // A
+                explanation: "Pronator teres, due to its humeral origin, can assist in elbow flexion, especially when the forearm is pronated and elbow flexion is resisted."
+            },
+            {
+                question: "The 'mobile wad of Henry' consists of which group of muscles?",
+                options: [
+                    "Brachioradialis, extensor carpi radialis longus, and extensor carpi radialis brevis",
+                    "Pronator teres, flexor carpi radialis, and palmaris longus",
+                    "Flexor carpi ulnaris, flexor digitorum superficialis, and palmaris longus",
+                    "Supinator, abductor pollicis longus, and extensor pollicis brevis"
+                ],
+                correct: 0, // A
+                explanation: "The mobile wad consists of brachioradialis, ECR longus, and ECR brevis. These form the lateral forearm contour and are innervated by radial nerve."
+            },
+            {
+                question: "Which muscle is tested by having the patient flex the wrist against resistance while the examiner palpates its tendon?",
+                options: [
+                    "Flexor carpi radialis - test by resisted wrist flexion with radial deviation",
+                    "Palmaris longus - test by opposing thumb and little finger with wrist flexion",
+                    "Flexor carpi ulnaris - test by resisted wrist flexion with ulnar deviation",
+                    "Pronator teres - test by resisted pronation with elbow flexed"
+                ],
+                correct: 0, // A
+                explanation: "Flexor carpi radialis is tested by having patient flex wrist against resistance while examiner palpates its tendon lateral to midline at wrist."
+            },
+            {
+                question: "Which superficial muscle has a dual nerve supply?",
+                options: [
+                    "None of the superficial muscles have dual nerve supply",
+                    "Flexor digitorum superficialis - median and ulnar nerves",
+                    "Pronator teres - median and radial nerves",
+                    "Flexor carpi ulnaris - ulnar and median nerves"
+                ],
+                correct: 0, // A
+                explanation: "No superficial anterior forearm muscles have dual nerve supply. All are supplied by either median nerve (most) or ulnar nerve (flexor carpi ulnaris only)."
+            },
+            {
+                question: "The tendon of which muscle lies immediately lateral to the median nerve at the wrist?",
+                options: [
+                    "Palmaris longus - lies medial to median nerve at wrist",
+                    "Flexor carpi radialis - lies lateral to median nerve",
+                    "Flexor digitorum superficialis - lies deep to median nerve",
+                    "Flexor carpi ulnaris - lies medial to median nerve"
+                ],
+                correct: 0, // A
+                explanation: "Flexor carpi radialis tendon lies immediately lateral to median nerve at wrist. This relationship is important during carpal tunnel surgery."
+            },
+            {
+                question: "Which superficial muscle is the first to be encountered in the anterior approach to the forearm?",
+                options: [
+                    "Pronator teres - most superficial proximally",
+                    "Flexor digitorum superficialis - deep to others",
+                    "Flexor carpi ulnaris - most medial",
+                    "Palmaris longus - midline but thin"
+                ],
+                correct: 0, // A
+                explanation: "Pronator teres is the most superficial muscle encountered in the proximal anterior forearm approach, forming the medial boundary of the cubital fossa."
+            },
+            {
+                question: "In Volkmann's ischemic contracture, which superficial muscle is often severely affected?",
+                options: [
+                    "Flexor digitorum superficialis - becomes fibrotic and shortened",
+                    "Pronator teres - leads to pronation contracture",
+                    "Flexor carpi radialis - causes wrist flexion contracture",
+                    "Palmaris longus - minimal effect due to expendability"
+                ],
+                correct: 0, // A
+                explanation: "In Volkmann's contracture, flexor digitorum superficialis undergoes ischemic necrosis and fibrosis, causing characteristic flexion contractures of the fingers."
+            },
+
+            // Questions 21-40: Deep Muscles - Answer B
+            {
+                question: "Which deep muscle of the anterior forearm is the only pure pronator?",
+                options: [
+                    "Pronator teres - assists but not pure pronator",
+                    "Pronator quadratus - only pure pronator, lies deep to all flexors",
+                    "Flexor pollicis longus - flexes thumb, assists pronation weakly",
+                    "Flexor digitorum profundus - finger flexor, no pronation"
+                ],
+                correct: 1, // B
+                explanation: "Pronator quadratus is the only pure pronator. It lies in its own plane deep to all other flexors, attaching to distal radius and ulna."
+            },
+            {
+                question: "Which muscle is responsible for flexion of the distal interphalangeal joints?",
+                options: [
+                    "Flexor digitorum superficialis - flexes PIP joints",
+                    "Flexor digitorum profundus - only muscle flexing DIP joints",
+                    "Lumbricals - flex MCP joints, extend IP joints",
+                    "Interossei - adduct/abduct fingers, flex MCP"
+                ],
+                correct: 1, // B
+                explanation: "Flexor digitorum profundus is the only muscle that flexes distal interphalangeal joints. It has dual innervation (median to index/middle; ulnar to ring/little)."
+            },
+            {
+                question: "The anterior interosseous nerve innervates which three deep muscles?",
+                options: [
+                    "All deep flexors of the forearm",
+                    "Flexor pollicis longus, lateral half of flexor digitorum profundus, and pronator quadratus",
+                    "Pronator teres, flexor carpi radialis, and palmaris longus",
+                    "Supinator, abductor pollicis longus, and extensor pollicis brevis"
+                ],
+                correct: 1, // B
+                explanation: "Anterior interosseous nerve (branch of median) innervates three deep muscles: flexor pollicis longus, lateral half of FDP (index and middle), and pronator quadratus."
+            },
+            {
+                question: "Which muscle's tendon passes through the carpal tunnel in its own separate synovial sheath?",
+                options: [
+                    "All flexor tendons share a common sheath",
+                    "Flexor pollicis longus - has its own radial bursa",
+                    "Flexor digitorum profundus - shares sheath with FDS",
+                    "Pronator quadratus - no tendon at wrist"
+                ],
+                correct: 1, // B
+                explanation: "Flexor pollicis longus tendon passes through carpal tunnel in its own synovial sheath (radial bursa), separate from the common flexor sheath for FDS and FDP."
+            },
+            {
+                question: "The medial half of flexor digitorum profundus is innervated by which nerve?",
+                options: [
+                    "Median nerve via anterior interosseous branch",
+                    "Ulnar nerve - supplies ring and little finger portions",
+                    "Radial nerve - does not supply anterior muscles",
+                    "Musculocutaneous nerve - supplies arm muscles only"
+                ],
+                correct: 1, // B
+                explanation: "Medial half of FDP (ring and little fingers) is innervated by ulnar nerve. Lateral half (index and middle) is innervated by median nerve via anterior interosseous."
+            },
+            {
+                question: "Which deep muscle originates from the anterior surface of the radius and interosseous membrane?",
+                options: [
+                    "Pronator quadratus - originates from distal ulna",
+                    "Flexor pollicis longus - originates from anterior radius and interosseous membrane",
+                    "Flexor digitorum profundus - originates from ulna and interosseous membrane",
+                    "Supinator - originates from lateral epicondyle and ulna"
+                ],
+                correct: 1, // B
+                explanation: "Flexor pollicis longus originates from anterior surface of radius (middle third) and adjacent interosseous membrane. It's the only muscle flexing the thumb IP joint."
+            },
+            {
+                question: "In anterior interosseous nerve syndrome, which movement is characteristically impaired?",
+                options: [
+                    "Wrist flexion against resistance",
+                    "Tip-to-tip pinch (OK sign) due to FPL and FDP to index finger paralysis",
+                    "Forearm pronation (preserved as pronator teres works)",
+                    "Finger extension at MCP joints"
+                ],
+                correct: 1, // B
+                explanation: "Anterior interosseous syndrome affects FPL and FDP to index/middle, causing characteristic 'pinch deformity' - inability to make OK sign or flex thumb IP joint."
+            },
+            {
+                question: "Which deep muscle acts on the thumb only?",
+                options: [
+                    "Flexor digitorum profundus - acts on fingers",
+                    "Flexor pollicis longus - only muscle acting on thumb IP joint",
+                    "Pronator quadratus - acts on forearm rotation",
+                    "Supinator - acts on forearm rotation"
+                ],
+                correct: 1, // B
+                explanation: "Flexor pollicis longus is the only deep muscle acting exclusively on the thumb, flexing the interphalangeal joint. Essential for tip-to-tip pinch."
+            },
+            {
+                question: "The pronator quadratus muscle is tested by:",
+                options: [
+                    "Resisted pronation with elbow extended",
+                    "Resisted pronation with elbow flexed to eliminate pronator teres",
+                    "Resisted supination with elbow flexed",
+                    "Resisted wrist flexion with forearm pronated"
+                ],
+                correct: 1, // B
+                explanation: "Pronator quadratus is isolated by testing resisted pronation with elbow fully flexed, which minimizes contribution from pronator teres (which acts across elbow)."
+            },
+            {
+                question: "Which deep muscle has the most proximal origin?",
+                options: [
+                    "Pronator quadratus - most distal origin",
+                    "Flexor digitorum profundus - originates from proximal ulna and interosseous membrane",
+                    "Flexor pollicis longus - originates from middle radius",
+                    "Supinator - originates from lateral epicondyle (not anterior compartment)"
+                ],
+                correct: 1, // B
+                explanation: "Flexor digitorum profundus has the most proximal origin among deep anterior muscles - from proximal 3/4 of ulna and interosseous membrane."
+            },
+            {
+                question: "The 'quadratus' in pronator quadratus refers to:",
+                options: [
+                    "Its four-sided shape",
+                    "Its four heads of origin",
+                    "Its quadrilateral shape and four-sided attachment",
+                    "Its four nerve supplies"
+                ],
+                correct: 1, // B
+                explanation: "Pronator quadratus is named for its quadrilateral shape. It has a square appearance, attaching to distal quarter of both radius and ulna."
+            },
+            {
+                question: "Which deep muscle is most frequently affected in compartment syndrome of the anterior forearm?",
+                options: [
+                    "Flexor digitorum superficialis - superficial, less affected",
+                    "Flexor digitorum profundus - deep location, poor compliance",
+                    "Pronator teres - superficial, better vascularized",
+                    "Flexor carpi radialis - separate compartment"
+                ],
+                correct: 1, // B
+                explanation: "Flexor digitorum profundus is most vulnerable in anterior compartment syndrome due to its deep location within tight fascial boundaries and relatively poor blood supply."
+            },
+            {
+                question: "The blood supply to the deep anterior compartment muscles comes primarily from:",
+                options: [
+                    "Radial artery directly",
+                    "Anterior interosseous artery - branch of common interosseous",
+                    "Ulnar artery directly",
+                    "Posterior interosseous artery through the membrane"
+                ],
+                correct: 1, // B
+                explanation: "Deep anterior muscles are supplied by anterior interosseous artery, a branch of common interosseous from ulnar artery. This artery runs with anterior interosseous nerve."
+            },
+            {
+                question: "Which muscle is tested by having the patient flex the distal phalanx of the thumb against resistance?",
+                options: [
+                    "Flexor pollicis brevis - flexes MCP joint of thumb",
+                    "Flexor pollicis longus - only muscle flexing thumb IP joint",
+                    "Opponens pollicis - opposes thumb",
+                    "Adductor pollicis - adducts thumb"
+                ],
+                correct: 1, // B
+                explanation: "Flexor pollicis longus is tested by resisted flexion of the thumb interphalangeal joint. Paralysis causes inability to flex thumb tip."
+            },
+            {
+                question: "The flexor digitorum profundus tendons insert on:",
+                options: [
+                    "Middle phalanges of fingers",
+                    "Distal phalanges of fingers, palmar surface",
+                    "Proximal phalanges via fibrous sheaths",
+                    "Metacarpal heads"
+                ],
+                correct: 1, // B
+                explanation: "FDP tendons insert on palmar surfaces of distal phalanges of fingers 2-5, after passing through splits in FDS tendons at the level of proximal phalanges."
+            },
+            {
+                question: "Which deep muscle is active in all positions of pronation, especially against resistance?",
+                options: [
+                    "Pronator teres - active in early pronation",
+                    "Pronator quadratus - primary pronator in all positions",
+                    "Flexor carpi radialis - minimal pronation action",
+                    "Brachioradialis - can pronate from supinated position"
+                ],
+                correct: 1, // B
+                explanation: "Pronator quadratus is the primary pronator active in all positions, especially against resistance. Pronator teres assists, strongest from full supination."
+            },
+            {
+                question: "The tendons of flexor digitorum profundus are connected by which structures distally?",
+                options: [
+                    "Vincula tendinum - vascular connections",
+                    "Transverse metacarpal ligaments",
+                    "Palmar aponeurosis extensions",
+                    "Synovial sheaths only"
+                ],
+                correct: 1, // B
+                explanation: "FDP tendons are connected by vincula tendinum - mesotendon-like structures carrying blood vessels. Vincula longa and breva prevent tendon bowstringing."
+            },
+            {
+                question: "Injury to the anterior interosseous nerve would spare which movement?",
+                options: [
+                    "Flexion of thumb IP joint",
+                    "Pronation (pronator quadratus paralyzed but pronator teres intact)",
+                    "Flexion of index finger DIP joint",
+                    "Flexion of middle finger DIP joint"
+                ],
+                correct: 1, // B
+                explanation: "Anterior interosseous nerve injury paralyzes pronator quadratus, but pronation is preserved because pronator teres (median nerve main branch) remains functional."
+            },
+            {
+                question: "Which deep muscle is tested by having the patient flex the distal interphalangeal joint of the index finger against resistance?",
+                options: [
+                    "Flexor digitorum superficialis - flexes PIP joints",
+                    "Flexor digitorum profundus (lateral half) - flexes DIP joints",
+                    "First lumbrical - flexes MCP, extends IP",
+                    "Palmar interossei - adduct fingers"
+                ],
+                correct: 1, // B
+                explanation: "FDP to index finger is tested by resisted flexion of the distal interphalangeal joint while the proximal interphalangeal joint is held extended."
+            },
+            {
+                question: "The pronator quadratus muscle lies in which plane relative to the flexor tendons?",
+                options: [
+                    "Superficial to all flexor tendons",
+                    "Deep to all flexor tendons, directly on interosseous membrane",
+                    "Between superficial and deep flexor layers",
+                    "Lateral to all flexor tendons"
+                ],
+                correct: 1, // B
+                explanation: "Pronator quadratus lies in its own plane deep to all flexor tendons, directly on the interosseous membrane covering the distal radius and ulna."
+            },
+            {
+                question: "Which muscle's paralysis causes the 'pen sign' or 'book sign' inability?",
+                options: [
+                    "Flexor digitorum profundus - can't hold pen properly",
+                    "Flexor pollicis longus - thumb IP joint doesn't flex to grip",
+                    "Pronator quadratus - affects rotation but not grip",
+                    "Flexor digitorum superficialis - affects PIP flexion"
+                ],
+                correct: 1, // B
+                explanation: "Flexor pollicis longus paralysis causes inability to flex thumb IP joint, making it difficult to hold a pen or book properly ('pen sign' or 'book sign')."
+            },
+
+            // Questions 41-50: Mixed/Nerve & Blood Supply - Answer C
+            {
+                question: "Which nerve provides the majority of innervation to anterior forearm muscles?",
+                options: [
+                    "Ulnar nerve - supplies 1.5 muscles only",
+                    "Radial nerve - supplies posterior compartment",
+                    "Median nerve - supplies all except 1.5 muscles (FCU and medial FDP)",
+                    "Musculocutaneous nerve - supplies arm muscles only"
+                ],
+                correct: 2, // C
+                explanation: "Median nerve supplies all anterior forearm muscles except flexor carpi ulnaris and medial half of flexor digitorum profundus (ulnar nerve)."
+            },
+            {
+                question: "The anterior interosseous artery is a branch of:",
+                options: [
+                    "Radial artery - runs lateral forearm",
+                    "Ulnar artery - gives common interosseous",
+                    "Common interosseous artery - from ulnar artery",
+                    "Brachial artery - above elbow"
+                ],
+                correct: 2, // C
+                explanation: "Anterior interosseous artery is a branch of common interosseous artery, which arises from ulnar artery just distal to bifurcation of brachial artery."
+            },
+            {
+                question: "The 'ulnar paradox' refers to:",
+                options: [
+                    "Ulnar nerve injury causing more weakness in ring/little FDP",
+                    "Ulnar nerve injury causing claw hand worse with low injuries",
+                    "Ulnar artery dominance in hand circulation",
+                    "Ulnar variance affecting wrist mechanics"
+                ],
+                correct: 2, // C
+                explanation: "Ulnar paradox: high ulnar nerve injury causes less clawing (FDP paralyzed) than low injury (FDP intact but intrinsics paralyzed)."
+            },
+            {
+                question: "The common interosseous artery divides into:",
+                options: [
+                    "Radial and ulnar arteries",
+                    "Anterior and posterior circumflex arteries",
+                    "Anterior and posterior interosseous arteries",
+                    "Muscular and cutaneous branches"
+                ],
+                correct: 2, // C
+                explanation: "Common interosseous artery divides into anterior and posterior interosseous arteries. Anterior supplies deep anterior compartment; posterior supplies posterior compartment."
+            },
+            {
+                question: "Which muscle's nerve supply is used to differentiate between high and low median nerve injuries?",
+                options: [
+                    "Pronator teres - always median nerve",
+                    "Flexor carpi radialis - always median nerve",
+                    "Pronator quadratus - anterior interosseous branch",
+                    "Palmaris longus - variable innervation"
+                ],
+                correct: 2, // C
+                explanation: "Pronator quadratus innervation (anterior interosseous nerve) helps differentiate: if weak, injury is proximal; if strong, injury is distal to anterior interosseous branch."
+            },
+            {
+                question: "The 'Martin-Gruber anastomosis' involves communication between:",
+                options: [
+                    "Median and radial nerves in forearm",
+                    "Median and ulnar nerves in forearm (motor fibers)",
+                    "Ulnar and radial nerves at elbow",
+                    "Musculocutaneous and median nerves"
+                ],
+                correct: 2, // C
+                explanation: "Martin-Gruber anastomosis: motor fibers from median to ulnar nerve in forearm (15-20% of people). Can confuse localization of nerve injuries."
+            },
+            {
+                question: "The main blood supply to the flexor digitorum profundus comes from:",
+                options: [
+                    "Radial artery directly",
+                    "Ulnar artery directly",
+                    "Anterior interosseous artery with segmental branches",
+                    "Posterior interosseous artery via perforators"
+                ],
+                correct: 2, // C
+                explanation: "FDP receives segmental branches from anterior interosseous artery along its length, making it vulnerable in compartment syndrome due to end-artery pattern."
+            },
+            {
+                question: "In Klumpke's paralysis (C8-T1 injury), which forearm muscles are affected?",
+                options: [
+                    "All superficial flexors (C6-C7 mostly)",
+                    "Pronator teres and flexor carpi radialis (C6)",
+                    "Flexor carpi ulnaris and medial FDP (C8-T1 via ulnar)",
+                    "Brachioradialis and ECRL (C5-C6)"
+                ],
+                correct: 2, // C
+                explanation: "Klumpke's paralysis (C8-T1) affects ulnar nerve muscles: flexor carpi ulnaris and medial FDP, causing characteristic 'claw hand' with intact wrist flexion."
+            },
+            {
+                question: "The 'Riche-Cannieu anastomosis' occurs in the:",
+                options: [
+                    "Forearm between median and ulnar nerves",
+                    "Hand between median and ulnar nerves",
+                    "Axilla between cords",
+                    "Cubital fossa around median nerve"
+                ],
+                correct: 2, // C
+                explanation: "Riche-Cannieu anastomosis: connection between deep branch of ulnar nerve and recurrent branch of median nerve in hand (70% of people)."
+            },
+            {
+                question: "Which clinical test assesses the integrity of the anterior interosseous nerve?",
+                options: [
+                    "Phalen's test - carpal tunnel syndrome",
+                    "Tinel's test - nerve regeneration",
+                    "OK sign test - tip-to-tip pinch ability",
+                    "Froment's sign - ulnar nerve palsy"
+                ],
+                correct: 2, // C
+                explanation: "OK sign test: patient attempts tip-to-tip pinch between thumb and index finger. In anterior interosseous nerve palsy, they can't flex thumb IP or index DIP joints."
+            }
+        ];
+
+        // Initialize the quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            const questionsSection = document.getElementById('questions-section');
+            const answerSection = document.getElementById('answer-section');
+            const answerBank = document.getElementById('answer-bank');
+            const submitBtn = document.getElementById('submit-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const resultsSection = document.getElementById('results-section');
+            const scoreValue = document.getElementById('score-value');
+            const attemptedValue = document.getElementById('attempted-value');
+            const passedValue = document.getElementById('passed-value');
+            const failedValue = document.getElementById('failed-value');
+            const detailedAnswers = document.getElementById('detailed-answers');
+            const shareTwitterBtn = document.getElementById('share-twitter');
+            const shareFacebookBtn = document.getElementById('share-facebook');
+            const shareWhatsappBtn = document.getElementById('share-whatsapp');
+            const shareCopyBtn = document.getElementById('share-copy');
+            const progressBar = document.getElementById('progress-bar');
+            
+            let userAnswers = Array(quizData.length).fill(null);
+            
+            // Create question elements
+            quizData.forEach((questionData, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                
+                // Add category-specific notes
+                let categoryNote = '';
+                if (index < 20) { // Superficial muscles
+                    categoryNote = `<div class="superficial-note">Superficial Muscle: Questions 1-20 focus on superficial anterior forearm muscles - origins, insertions, and actions.</div>`;
+                } else if (index < 40) { // Deep muscles
+                    categoryNote = `<div class="deep-note">Deep Muscle: Questions 21-40 focus on deep anterior forearm muscles - insertions, actions, and nerve supply.</div>`;
+                } else { // Nerve/blood supply
+                    categoryNote = `<div class="nerve-note">Nerve & Blood Supply: Questions 41-50 focus on innervation patterns and vascular supply to forearm muscles.</div>`;
+                }
+                
+                questionElement.innerHTML = `
+                    <div class="question-number">${index + 1}</div>
+                    <div class="question-text">${questionData.question}</div>
+                    ${categoryNote}
+                    <div class="options">
+                        ${questionData.options.map((option, optionIndex) => `
+                            <div class="option" data-question="${index}" data-option="${optionIndex}" data-letter="${String.fromCharCode(65 + optionIndex)}">
+                                <div class="option-content">${option}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                questionsSection.appendChild(questionElement);
+                
+                // Create answer element for answer bank
+                const answerElement = document.createElement('div');
+                answerElement.className = 'answer-item';
+                const correctLetter = String.fromCharCode(65 + questionData.correct);
+                answerElement.innerHTML = `
+                    <strong>${index + 1}. ${questionData.question}</strong><br>
+                    <span class="answer-correct">Correct: ${correctLetter}. ${questionData.options[questionData.correct]}</span>
+                `;
+                answerBank.appendChild(answerElement);
+            });
+            
+            // Update progress bar
+            function updateProgress() {
+                const answered = userAnswers.filter(answer => answer !== null).length;
+                const progress = (answered / quizData.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            // Add event listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionIndex = parseInt(this.getAttribute('data-question'));
+                    const optionIndex = parseInt(this.getAttribute('data-option'));
+                    
+                    // Remove selected class from all options in this question
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${questionIndex}"]`);
+                    questionOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Store user's answer
+                    userAnswers[questionIndex] = optionIndex;
+                    
+                    // Update progress
+                    updateProgress();
+                });
+            });
+            
+            // Submit button event listener
+            submitBtn.addEventListener('click', function() {
+                let score = 0;
+                let attempted = 0;
+                let passed = 0;
+                let failed = 0;
+                
+                // Clear previous detailed answers
+                detailedAnswers.innerHTML = '';
+                
+                // Evaluate answers
+                quizData.forEach((questionData, index) => {
+                    const userAnswer = userAnswers[index];
+                    const correctAnswer = questionData.correct;
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${index}"]`);
+                    
+                    if (userAnswer !== null) {
+                        attempted++;
+                        
+                        // Mark correct/incorrect answers
+                        questionOptions.forEach((option, optionIndex) => {
+                            if (optionIndex === correctAnswer) {
+                                option.classList.add('correct');
+                            } else if (optionIndex === userAnswer && userAnswer !== correctAnswer) {
+                                option.classList.add('incorrect');
+                            }
+                        });
+                        
+                        if (userAnswer === correctAnswer) {
+                            score++;
+                            passed++;
+                        } else {
+                            failed++;
+                        }
+                        
+                        // Create detailed answer element
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        const userAnswerClass = userAnswer === correctAnswer ? 'answer-correct' : 'answer-incorrect';
+                        const userAnswerLetter = userAnswer !== null ? String.fromCharCode(65 + userAnswer) : '?';
+                        const userAnswerText = userAnswer !== null ? questionData.options[userAnswer] : 'Not selected';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="${userAnswerClass}">Your answer: ${userAnswerLetter}. ${userAnswerText}</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + correctAnswer)}. ${questionData.options[correctAnswer]}</span><br>
+                            <div class="clinical-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    } else {
+                        // Create detailed answer for unattempted question
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="answer-incorrect">Your answer: Not attempted</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + correctAnswer)}. ${questionData.options[correctAnswer]}</span><br>
+                            <div class="clinical-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    }
+                });
+                
+                // Update score and stats
+                scoreValue.textContent = `${score}/${quizData.length}`;
+                attemptedValue.textContent = attempted;
+                passedValue.textContent = passed;
+                failedValue.textContent = failed;
+                
+                // Show results section and answer section
+                resultsSection.style.display = 'block';
+                answerSection.classList.add('visible');
+                
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Reset button event listener
+            resetBtn.addEventListener('click', function() {
+                userAnswers = Array(quizData.length).fill(null);
+                
+                // Clear all selections
+                document.querySelectorAll('.option').forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                // Hide results section and answer section
+                resultsSection.style.display = 'none';
+                answerSection.classList.remove('visible');
+                
+                // Reset progress bar
+                progressBar.style.width = '0%';
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            // Share buttons functionality
+            shareTwitterBtn.addEventListener('click', function() {
+                const score = document.getElementById('score-value').textContent;
+                const text = `I scored ${score} on the Forearm Muscle Anatomy Quiz! Test your knowledge of superficial & deep anterior forearm muscles.`;
+                const url = window.location.href;
+                window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
+            });
+            
+            shareFacebookBtn.addEventListener('click', function() {
+                const url = window.location.href;
+                window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
+            });
+            
+            shareWhatsappBtn.addEventListener('click', function() {
+                const score = document.getElementById('score-value').textContent;
+                const text = `I scored ${score} on the Forearm Muscle Anatomy Quiz! Test your knowledge of superficial & deep anterior forearm muscles: ${window.location.href}`;
+                window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+            });
+            
+            shareCopyBtn.addEventListener('click', function() {
+                const score = document.getElementById('score-value').textContent;
+                const attempted = document.getElementById('attempted-value').textContent;
+                const passed = document.getElementById('passed-value').textContent;
+                const text = `Forearm Muscle Anatomy Quiz Results:
+Score: ${score}
+Questions Attempted: ${attempted}
+Questions Passed: ${passed}
+Test your knowledge of superficial & deep anterior forearm muscles: ${window.location.href}`;
+                
+                navigator.clipboard.writeText(text).then(function() {
+                    alert('Results copied to clipboard!');
+                }, function() {
+                    alert('Failed to copy results. Please try again.');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
